@@ -1,0 +1,76 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+<script>
+window.addEventListener('error', (e) => {
+  if (e.message && /ResizeObserver loop/.test(e.message)) { e.stopImmediatePropagation(); e.preventDefault(); }
+}, true);
+</script>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+  chtml: { scale: 1.0 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<link rel="stylesheet" href="{{ printf "themes/%s.css" (.Site.Params.defaultTheme | default "quarto") | relURL }}">
+<link rel="stylesheet" href="{{ "themes/overrides.css" | relURL }}">
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+<style>
+  .prose-page { display: none; }
+  .prose-page.is-active { display: block; }
+
+  body.zen .title { display: none; }
+  body.zen .byline { display: none; }
+
+  .zen-exit-btn {
+    display: none; position: fixed; top: 14px; right: 16px; z-index: 9999;
+    align-items: center; gap: 6px; padding: 6px 14px;
+    border: 1px solid rgba(128,128,128,0.35); border-radius: 6px;
+    background: rgba(20,20,20,0.72); color: #eee; font-size: 12px;
+    font-family: inherit; cursor: pointer; backdrop-filter: blur(6px);
+    transition: background .15s;
+  }
+  .zen-exit-btn:hover { background: rgba(40,40,40,0.9); }
+  body.zen .zen-exit-btn { display: flex; }
+
+  .search-wrap { position: relative; }
+  .search-drop {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 320px;
+    background: var(--surface, var(--bg-elev, #fff)); border: 1px solid var(--border, var(--line, #ddd));
+    border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    max-height: 380px; overflow-y: auto; z-index: 999;
+  }
+  .search-drop[hidden] { display: none; }
+  .search-result {
+    display: block; padding: 9px 14px; cursor: pointer;
+    border-bottom: 1px solid var(--border, var(--line, #eee)); text-decoration: none; color: inherit;
+  }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover { background: rgba(0,0,0,0.045); }
+  .sr-sec   { display: block; font-size: 10px; opacity: .5; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .sr-title { display: block; font-size: 13px; font-weight: 500; }
+  .search-empty { padding: 12px 14px; font-size: 13px; opacity: .5; }
+
+  /* Chroma syntax highlight wrapper — keep pre border/radius from overrides.css */
+  .prose .highlight { margin: 1.4em 0; border-radius: 6px; overflow: hidden; }
+  .prose .highlight pre { margin: 0; border-radius: 0; border: 0; }
+
+  .page-tags { margin: 0.4rem 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .page-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-family: var(--sans, sans-serif);
+    background: var(--c-accent-soft, rgba(0,0,0,0.07));
+    color: var(--c-accent, inherit);
+    border: 1px solid var(--c-accent-edge, rgba(0,0,0,0.15));
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .draft-banner {
+    display: inline-block; margin-bottom: 0.75rem; padding: 2px 10px;
+    border-radius: 4px; font-size: 11px; font-family: var(--sans, sans-serif);
+    background: rgba(255,193,7,0.15); color: #a07000;
+    border: 1px solid rgba(255,193,7,0.4);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+</style>

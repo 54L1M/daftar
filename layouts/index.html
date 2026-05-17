@@ -1,0 +1,10 @@
+{{ define "main" }}
+  {{ $pages := .Site.RegularPages.ByWeight }}
+  {{ if $pages }}
+  <script>window.location.replace('{{ (index $pages 0).RelPermalink }}');</script>
+  {{ else }}
+  <div style="padding:4rem 2rem;text-align:center;opacity:.55;font-size:.95rem">
+    Add <code>.md</code> files to <code>content/</code> to get started.
+  </div>
+  {{ end }}
+{{ end }}

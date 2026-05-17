@@ -1,0 +1,21 @@
+{{- $items := slice -}}
+{{- range .Site.RegularPages.ByWeight -}}
+  {{- $page    := . -}}
+  {{- $content := .Content -}}
+  {{- /* Extract every <h3 id="...">...</h3> from the rendered HTML */ -}}
+  {{- $h3tags  := findRE `<h3[^>]+>[^<]+</h3>` $content -}}
+  {{- range $h3tags -}}
+    {{- $id    := replaceRE `.*\bid="([^"]+)".*` "$1" . -}}
+    {{- $title := replaceRE `.*>([^<]+)</h3>$` "$1" . -}}
+    {{- /* Skip if regex didn't match (replaceRE returns the input unchanged) */ -}}
+    {{- if and (ne $id .) (ne $title .) -}}
+      {{- $item := dict
+        "title"     $title
+        "section"   $page.Title
+        "permalink" (printf "%s#%s" $page.RelPermalink $id)
+      -}}
+      {{- $items = $items | append $item -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

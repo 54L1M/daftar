@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Study Notes</title>
+    <link>//localhost:1313/</link>
+    <description>Recent content on Study Notes</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <atom:link href="//localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Section A Title</title>
+      <link>//localhost:1313/section-a/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>//localhost:1313/section-a/</guid>
+      <description>&lt;h2 id=&#34;1-chapter-one&#34;&gt;1 Chapter One&lt;/h2&gt;&#xA;&lt;h3 id=&#34;11-first-topic&#34;&gt;1.1 First Topic&lt;/h3&gt;&#xA;&lt;p&gt;Write your content here. This is a subsection page. You can use &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italic&lt;/em&gt;, and &lt;code&gt;inline code&lt;/code&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Math works inline like $E = mc^2$ or as a display block:&lt;/p&gt;&#xA;&lt;p&gt;$$&#xA;\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}&#xA;$$&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Bullet point one&lt;/li&gt;&#xA;&lt;li&gt;Bullet point two&lt;/li&gt;&#xA;&lt;li&gt;Bullet point three&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;12-second-topic&#34;&gt;1.2 Second Topic&lt;/h3&gt;&#xA;&lt;p&gt;Another subsection. Add as many paragraphs as you need.&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Ordered item one&lt;/li&gt;&#xA;&lt;li&gt;Ordered item two&lt;/li&gt;&#xA;&lt;li&gt;Ordered item three&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h3 id=&#34;13-third-topic&#34;&gt;1.3 Third Topic&lt;/h3&gt;&#xA;&lt;p&gt;Code blocks are supported:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Section B Title</title>
+      <link>//localhost:1313/section-b/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>//localhost:1313/section-b/</guid>
+      <description>&lt;h2 id=&#34;1-introduction&#34;&gt;1 Introduction&lt;/h2&gt;&#xA;&lt;h3 id=&#34;11-getting-started&#34;&gt;1.1 Getting Started&lt;/h3&gt;&#xA;&lt;p&gt;This is the second tab. Each markdown file in &lt;code&gt;content/&lt;/code&gt; maps to one section tab in the top navigation.&lt;/p&gt;&#xA;&lt;h3 id=&#34;12-key-ideas&#34;&gt;1.2 Key Ideas&lt;/h3&gt;&#xA;&lt;p&gt;Replace this content with your own notes.&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-main-content&#34;&gt;2 Main Content&lt;/h2&gt;&#xA;&lt;h3 id=&#34;21-topic-one&#34;&gt;2.1 Topic One&lt;/h3&gt;&#xA;&lt;p&gt;Your notes here.&lt;/p&gt;&#xA;&lt;h3 id=&#34;22-topic-two&#34;&gt;2.2 Topic Two&lt;/h3&gt;&#xA;&lt;p&gt;Your notes here.&lt;/p&gt;&#xA;&lt;h3 id=&#34;23-topic-three&#34;&gt;2.3 Topic Three&lt;/h3&gt;&#xA;&lt;p&gt;Your notes here.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="article">
+
+  {{ if .Draft }}<p class="draft-banner">Draft</p>{{ end }}
+
+  <h1 class="title">{{ .Title }}</h1>
+
+  {{ with .Description }}<p class="section-mark">{{ . }}</p>{{ end }}
+
+  {{- $meta := slice -}}
+  {{- with .Params.author -}}{{- $meta = $meta | append . -}}{{- end -}}
+  {{- if not .Date.IsZero -}}{{- $meta = $meta | append (.Date.Format "Jan 2006") -}}{{- end -}}
+  {{- with .Params.sources -}}
+    {{- $codes := slice -}}
+    {{- range . -}}{{- $codes = $codes | append (printf "<code>%s</code>" .) -}}{{- end -}}
+    {{- $meta = $meta | append (printf "Source: <span class=\"by-em\">%s</span>" (delimit $codes " · ")) -}}
+  {{- end -}}
+  {{ if $meta }}<p class="byline">{{ delimit $meta " · " | safeHTML }}</p>{{ end }}
+
+  {{ with .Params.tags }}
+  <div class="page-tags">{{ range . }}<span class="page-tag">{{ . }}</span>{{ end }}</div>
+  {{ end }}
+
+  <section class="prose">
+    {{ .Content }}
+  </section>
+
+</article>
+{{ end }}

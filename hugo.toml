@@ -1,0 +1,25 @@
+baseURL = "/"
+locale = "en-US"
+title = "Daftar"
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML", "JSON"]
+
+[params]
+  defaultTheme = "deepdive"   # quarto | folio | mutegold | deepdive
+  brandName    = "DAFTAR"
+  brandIssue   = "Notes<br>2025–26"
+  sideLabel    = "Daftar"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.parser]
+      autoHeadingID     = true
+      autoHeadingIDType = "github"
+  [markup.highlight]
+    codeFences = true
+    noClasses  = true
+    style      = "monokai"

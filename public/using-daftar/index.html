@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Daftar · Daftar</title>
+<script>
+window.addEventListener('error', (e) => {
+  if (e.message && /ResizeObserver loop/.test(e.message)) { e.stopImmediatePropagation(); e.preventDefault(); }
+}, true);
+</script>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+  chtml: { scale: 1.0 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<link rel="stylesheet" href="/themes/deepdive.css">
+<link rel="stylesheet" href="/themes/overrides.css">
+<meta name="description" content="Setup guide and complete feature reference for Daftar">
+<style>
+  .prose-page { display: none; }
+  .prose-page.is-active { display: block; }
+
+  body.zen .title { display: none; }
+  body.zen .byline { display: none; }
+
+  .zen-exit-btn {
+    display: none; position: fixed; top: 14px; right: 16px; z-index: 9999;
+    align-items: center; gap: 6px; padding: 6px 14px;
+    border: 1px solid rgba(128,128,128,0.35); border-radius: 6px;
+    background: rgba(20,20,20,0.72); color: #eee; font-size: 12px;
+    font-family: inherit; cursor: pointer; backdrop-filter: blur(6px);
+    transition: background .15s;
+  }
+  .zen-exit-btn:hover { background: rgba(40,40,40,0.9); }
+  body.zen .zen-exit-btn { display: flex; }
+
+  .search-wrap { position: relative; }
+  .search-drop {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 320px;
+    background: var(--surface, var(--bg-elev, #fff)); border: 1px solid var(--border, var(--line, #ddd));
+    border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    max-height: 380px; overflow-y: auto; z-index: 999;
+  }
+  .search-drop[hidden] { display: none; }
+  .search-result {
+    display: block; padding: 9px 14px; cursor: pointer;
+    border-bottom: 1px solid var(--border, var(--line, #eee)); text-decoration: none; color: inherit;
+  }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover { background: rgba(0,0,0,0.045); }
+  .sr-sec   { display: block; font-size: 10px; opacity: .5; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .sr-title { display: block; font-size: 13px; font-weight: 500; }
+  .search-empty { padding: 12px 14px; font-size: 13px; opacity: .5; }
+
+   
+  .prose .highlight { margin: 1.4em 0; border-radius: 6px; overflow: hidden; }
+  .prose .highlight pre { margin: 0; border-radius: 0; border: 0; }
+
+  .page-tags { margin: 0.4rem 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .page-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-family: var(--sans, sans-serif);
+    background: var(--c-accent-soft, rgba(0,0,0,0.07));
+    color: var(--c-accent, inherit);
+    border: 1px solid var(--c-accent-edge, rgba(0,0,0,0.15));
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .draft-banner {
+    display: inline-block; margin-bottom: 0.75rem; padding: 2px 10px;
+    border-radius: 4px; font-size: 11px; font-family: var(--sans, sans-serif);
+    background: rgba(255,193,7,0.15); color: #a07000;
+    border: 1px solid rgba(255,193,7,0.4);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body data-theme="deepdive">
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 7.5 L15 10.2 L15 25 L3 22.3 Z" fill="currentColor" fill-opacity="0.95"/>
+        <path d="M29 7.5 L17 10.2 L17 25 L29 22.3 Z" fill="currentColor" fill-opacity="0.7"/>
+        <path d="M16 10 L16 25" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
+      </svg>
+    </span>
+    <span class="brand-name">DAFTAR</span>
+    
+    <span class="brand-issue">Notes<br>2025–26</span>
+    
+  </a>
+
+  <nav class="topnav" aria-label="Sections" id="projTabs">
+    
+    
+    <a href="/using-daftar/" class="is-active" aria-current="page">Using Daftar</a>
+    
+    <a href="/syntax-reference/">Syntax Reference</a>
+    
+    <a href="/section-a/">Section A</a>
+    
+    <a href="/section-b/">Section B</a>
+    
+    <a href="/vim/">Vim Navigation and Useful Commands Cheatsheet</a>
+    
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="search-wrap">
+      <label class="top-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" placeholder="Search…" id="searchInput" autocomplete="off">
+        <span class="kbd">⌘K</span>
+      </label>
+      <div id="searchDropdown" class="search-drop" hidden></div>
+    </div>
+    <button class="zen-btn" id="zenBtn" aria-pressed="false" title="Zen mode (Z)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5H8"/><path d="M20 9V5H16"/><path d="M4 15v4h4"/><path d="M20 15v4h-4"/></svg>
+      <span>Zen</span>
+    </button>
+  </div>
+</header>
+
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label" id="sideLabel">Using Daftar</div>
+    <nav class="nav" id="sideNav" aria-label="Using Daftar"></nav>
+  </aside>
+  <div class="main">
+    
+<article class="article">
+
+  
+
+  <h1 class="title">Using Daftar</h1>
+
+  <p class="section-mark">Setup guide and complete feature reference for Daftar</p><p class="byline">Daftar · Jan 2025 · Source: <span class="by-em"><code>hugo-study</code></span></p>
+
+  
+  <div class="page-tags"><span class="page-tag">guide</span></div>
+  
+
+  <section class="prose">
+    <h2 id="1-overview">1 Overview</h2>
+<h3 id="11-what-is-daftar">1.1 What is Daftar</h3>
+<p>Daftar (دفتر) means <em>notebook</em> in Persian. It is a Hugo theme built for long-form study notes and personal documentation.</p>
+<p>Each markdown file in <code>content/</code> becomes a <strong>tab</strong> in the top navigation bar. Inside each file, <code>##</code> headings become collapsible chapters in the sidebar and <code>###</code> headings become individual pages you flip through with the arrow keys or the Prev / Next buttons at the bottom.</p>
+<h4 id="11a">1.1.a</h4>
+<p>this ish asdolahfok</p>
+<p>The sidebar and paged view are built automatically from your headings — you never write navigation by hand.</p>
+<h3 id="12-quick-start">1.2 Quick Start</h3>
+<p><strong>Prerequisites:</strong> Hugo v0.111 or later (extended build recommended).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># clone or copy the hugo-study folder, then:</span>
+</span></span><span style="display:flex;"><span>cd hugo-study
+</span></span><span style="display:flex;"><span>hugo serve          <span style="color:#75715e"># dev server at localhost:1313</span>
+</span></span></code></pre></div><p>Add a new section tab:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo new my-topic.md
+</span></span></code></pre></div><p>Then open <code>content/my-topic.md</code>, fill in the front matter, and start writing.</p>
+<h3 id="13-project-layout">1.3 Project Layout</h3>
+<pre tabindex="0"><code>hugo-study/
+├── content/            ← your .md files go here
+├── layouts/
+│   ├── _default/
+│   │   ├── baseof.html     page shell (topbar, sidebar, footer)
+│   │   └── single.html     article wrapper
+│   ├── partials/
+│   │   ├── head.html       &lt;head&gt; — CSS, MathJax, Fuse.js
+│   │   ├── topbar.html     top navigation bar
+│   │   └── scripts.html    all client-side JS
+│   ├── index.html          home page (redirects to first section)
+│   └── index.json          search index template
+├── static/themes/      ← CSS theme files (do not edit)
+└── hugo.toml           ← site config
+</code></pre><h2 id="2-writing-content">2 Writing Content</h2>
+<h3 id="21-front-matter">2.1 Front Matter</h3>
+<p>All keys are optional except <code>title</code>. Unset keys are simply not rendered.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ── Identity ──────────────────────────────────────────────</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">title</span>: <span style="color:#e6db74">&#34;My Section Title&#34;</span> <span style="color:#75715e"># top nav tab label and page &lt;h1&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;One-line summary&#34;</span> <span style="color:#75715e"># subtitle under the title + &lt;meta description&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">author</span>: <span style="color:#e6db74">&#34;Your Name&#34;</span> <span style="color:#75715e"># shown in the byline</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">date</span>: <span style="color:#e6db74">2025-09-01</span> <span style="color:#75715e"># creation date shown in the byline (YYYY-MM-DD)</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">lastmod</span>: <span style="color:#e6db74">2025-10-15</span> <span style="color:#75715e"># last-modified date (used by Hugo, not displayed)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ── Publishing ────────────────────────────────────────────</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">draft</span>: <span style="color:#66d9ef">false</span> <span style="color:#75715e"># true → excluded from builds unless --buildDrafts</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">weight</span>: <span style="color:#ae81ff">1</span> <span style="color:#75715e"># tab order in the top nav (lower number = further left)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ── Content metadata ──────────────────────────────────────</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">sources</span>: <span style="color:#75715e"># cited sources, rendered as &lt;code&gt; chips in the byline</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">textbook-name</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">lecture-slides</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">tags</span>: <span style="color:#75715e"># topic labels, rendered as small chips under the byline</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">mathematics</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">calculus</span>
+</span></span><span style="display:flex;"><span>---
+</span></span></code></pre></div><p>Hugo also recognises <code>slug</code> (custom URL path) and <code>url</code> (fully overrides the page URL), but those are rarely needed for notes.</p>
+<h3 id="22-heading-structure">2.2 Heading Structure</h3>
+<p>The heading levels have a specific role:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Level</th>
+          <th>Role</th>
+          <th>Effect</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code># H1</code></td>
+          <td>Do not use — set title in front matter instead</td>
+          <td>—</td>
+      </tr>
+      <tr>
+          <td><code>## H2</code></td>
+          <td>Chapter</td>
+          <td>Collapsible group in the sidebar</td>
+      </tr>
+      <tr>
+          <td><code>### H3</code></td>
+          <td>Subsection</td>
+          <td>Becomes its own page in the paged view</td>
+      </tr>
+  </tbody>
+</table>
+<p>Each <code>###</code> subsection is one screen of content. The Prev / Next buttons at the bottom and the ← → arrow keys navigate between subsections. Sidebar links jump directly to any subsection.</p>
+<p>Content that appears before the first <code>###</code> heading is silently dropped by the paged view — start with <code>##</code> then <code>###</code> immediately.</p>
+<h3 id="23-math">2.3 Math</h3>
+<p>MathJax is loaded on every page. Use standard LaTeX delimiters:</p>
+<p>Inline math: <code>$E = mc^2$</code> renders as $E = mc^2$.</p>
+<p>Display math:</p>
+<pre tabindex="0"><code>$$
+\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+$$
+</code></pre><h3 id="24-code-blocks">2.4 Code Blocks</h3>
+<p>Hugo renders fenced code blocks as plain <code>&lt;pre&gt;&lt;code&gt;</code> (syntax highlighting is disabled so the active theme controls the look):</p>
+<pre tabindex="0"><code>```python
+def greet(name: str) -&gt; str:
+    return f&#34;Hello, {name}&#34;
+```
+</code></pre><h3 id="25-other-markdown">2.5 Other Markdown</h3>
+<p>Standard Goldmark Markdown is supported: <strong>bold</strong>, <em>italic</em>, <code>inline code</code>, <a href="#">links</a>, blockquotes, ordered and unordered lists, tables, and horizontal rules. Raw HTML is also allowed inside <code>.md</code> files (<code>unsafe = true</code> in <code>hugo.toml</code>).</p>
+<h2 id="3-configuration">3 Configuration</h2>
+<h3 id="31-changing-the-theme">3.1 Changing the Theme</h3>
+<p>Open <code>hugo.toml</code> and change <code>defaultTheme</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[<span style="color:#a6e22e">params</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">defaultTheme</span> = <span style="color:#e6db74">&#34;quarto&#34;</span>   <span style="color:#75715e"># quarto | folio | mutegold | deepdive</span>
+</span></span></code></pre></div><p>Rebuild or restart <code>hugo serve</code> for the change to take effect.</p>
+<h3 id="32-available-themes">3.2 Available Themes</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Name</th>
+          <th>Character</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>quarto</code></td>
+          <td>Warm cream, oxblood accent. Literata + Atkinson Hyperlegible. Best for long reading sessions.</td>
+      </tr>
+      <tr>
+          <td><code>folio</code></td>
+          <td>Paper editorial, muted tones. Cormorant + Spectral + Plex Mono.</td>
+      </tr>
+      <tr>
+          <td><code>mutegold</code></td>
+          <td>Dark amber. Newsreader + Manrope. Good for night study.</td>
+      </tr>
+      <tr>
+          <td><code>deepdive</code></td>
+          <td>Charcoal / bronze / teal. Lora + Inter. High contrast dark.</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="33-site-identity">3.3 Site Identity</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#a6e22e">title</span>       = <span style="color:#e6db74">&#34;Daftar&#34;</span>         <span style="color:#75715e"># browser tab title</span>
+</span></span><span style="display:flex;"><span>[<span style="color:#a6e22e">params</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">brandName</span>   = <span style="color:#e6db74">&#34;DAFTAR&#34;</span>       <span style="color:#75715e"># large logo text in the top-left</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">brandIssue</span>  = <span style="color:#e6db74">&#34;Notes&lt;br&gt;2025–26&#34;</span>  <span style="color:#75715e"># small subtitle next to the logo (HTML allowed)</span>
+</span></span></code></pre></div><h3 id="34-deploying">3.4 Deploying</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hugo build              <span style="color:#75715e"># outputs to public/</span>
+</span></span></code></pre></div><p><code>public/</code> is a self-contained static site. Drop it on any static host (Netlify, GitHub Pages, Cloudflare Pages, a plain nginx server).</p>
+<p>If your site lives at a subpath (e.g. <code>https://example.com/notes/</code>), set:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#a6e22e">baseURL</span> = <span style="color:#e6db74">&#34;https://example.com/notes/&#34;</span>
+</span></span></code></pre></div><h2 id="4-features">4 Features</h2>
+<h3 id="41-search">4.1 Search</h3>
+<p>Press <strong>⌘K</strong> (or <strong>Ctrl+K</strong>) to focus the search bar. Fuse.js searches across all sections by heading title and chapter name. Results link directly to the matching subsection — clicking one navigates there and the paged view scrolls to the right page.</p>
+<p>The search index is generated at build time as <code>/index.json</code>. It is loaded on demand the first time the search input is focused.</p>
+<h3 id="42-zen-mode">4.2 Zen Mode</h3>
+<p>Click the <strong>Zen</strong> button in the top-right or press <strong>Z</strong> to enter distraction-free reading mode. The topbar, title, and byline are hidden and the content is centered. Press <strong>Z</strong> again or click <strong>Exit Zen</strong> to return.</p>
+<p>Zen state persists across page navigation via <code>localStorage</code>.</p>
+<h3 id="43-keyboard-navigation">4.3 Keyboard Navigation</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Key</th>
+          <th>Action</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>→</code></td>
+          <td>Next subsection</td>
+      </tr>
+      <tr>
+          <td><code>←</code></td>
+          <td>Previous subsection</td>
+      </tr>
+      <tr>
+          <td><code>Z</code></td>
+          <td>Toggle Zen mode</td>
+      </tr>
+      <tr>
+          <td><code>⌘K</code> / <code>Ctrl+K</code></td>
+          <td>Focus search</td>
+      </tr>
+      <tr>
+          <td><code>Esc</code></td>
+          <td>Close search dropdown</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="44-mobile">4.4 Mobile</h3>
+<p>The sidebar is hidden on small screens. Tap the hamburger icon (☰) in the top-left to open it. Tap outside to close.</p>
+
+  </section>
+
+</article>
+
+  </div>
+</div>
+
+<button class="zen-exit-btn" id="zenExit" title="Exit Zen mode (Z)">
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  Exit Zen
+</button>
+
+<script>
+
+ 
+function buildSidebar() {
+  const prose = document.querySelector('.prose');
+  const nav   = document.getElementById('sideNav');
+  if (!prose || !nav) return;
+
+  const headings = Array.from(prose.querySelectorAll('h2, h3'));
+  if (!headings.length) return;
+
+  const chevSVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>';
+
+  let currentBody = null;
+  let firstCat    = true;
+
+  headings.forEach(h => {
+    if (h.tagName === 'H2') {
+      const cat = document.createElement('div');
+      cat.className         = 'cat' + (firstCat ? ' is-active' : '');
+      cat.dataset.collapsed = firstCat ? 'false' : 'true';
+      firstCat = false;
+
+      const btn = document.createElement('button');
+      btn.className      = 'cat-row';
+      btn.dataset.toggle = 'cat';
+      btn.innerHTML      = chevSVG + '<span>' + h.textContent + '</span>';
+      btn.addEventListener('click', () => {
+        cat.dataset.collapsed = cat.dataset.collapsed === 'true' ? 'false' : 'true';
+      });
+
+      const body = document.createElement('div');
+      body.className = 'cat-body';
+
+      cat.appendChild(btn);
+      cat.appendChild(body);
+      nav.appendChild(cat);
+      currentBody = body;
+
+    } else if (h.tagName === 'H3' && currentBody) {
+      const a       = document.createElement('a');
+      a.className   = 'leaf';
+      a.href        = '#' + h.id;
+      a.textContent = h.textContent;
+      currentBody.appendChild(a);
+    }
+  });
+}
+
+ 
+function buildPagedView() {
+  const article = document.querySelector('.article');
+  if (!article) return;
+  const prose = article.querySelector('.prose');
+  if (!prose) return;
+
+  const groups  = [];
+  let pendingH2 = null;
+
+  Array.from(prose.childNodes).forEach(node => {
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      if (groups.length) groups[groups.length - 1].push(node);
+      return;
+    }
+    const tag = node.tagName;
+    if (tag === 'H3' && node.id) {
+      const g = pendingH2 ? [pendingH2, node] : [node];
+      pendingH2 = null;
+      groups.push(g);
+    } else if (tag === 'H2') {
+      pendingH2 = node;
+    } else if (tag === 'HR' || (node.classList && node.classList.contains('pager'))) {
+       
+    } else if (groups.length) {
+      groups[groups.length - 1].push(node);
+    }
+  });
+
+  if (groups.length === 0) return;
+
+  const pages = groups.map((nodes, i) => {
+    const div     = document.createElement('div');
+    div.className = 'prose-page' + (i === 0 ? ' is-active' : '');
+    nodes.forEach(n => div.appendChild(n));
+    return div;
+  });
+
+  pages.forEach((page, i) => {
+    const nav = document.createElement('nav');
+    nav.className = 'pager subsection-pager';
+    nav.setAttribute('aria-label', 'Subsection navigation');
+
+    const prevH3 = i > 0               ? groups[i-1].find(n => n.tagName === 'H3') : null;
+    const nextH3 = i < groups.length-1 ? groups[i+1].find(n => n.tagName === 'H3') : null;
+
+    if (prevH3) {
+      const a = document.createElement('a');
+      a.href               = '#' + prevH3.id;
+      a.className          = 'prev';
+      a.dataset.pageTarget = i - 1;
+      a.innerHTML          = '<div class="dir">← Previous</div><div class="ttl">' + prevH3.textContent + '</div>';
+      nav.appendChild(a);
+    } else {
+      nav.appendChild(document.createElement('span'));
+    }
+
+    if (nextH3) {
+      const a = document.createElement('a');
+      a.href               = '#' + nextH3.id;
+      a.className          = 'next';
+      a.dataset.pageTarget = i + 1;
+      a.innerHTML          = '<div class="dir">Next →</div><div class="ttl">' + nextH3.textContent + '</div>';
+      nav.appendChild(a);
+    }
+
+    page.appendChild(nav);
+  });
+
+  const idToPage = {};
+  groups.forEach((nodes, i) =>
+    nodes.forEach(n => { if (n.nodeType === Node.ELEMENT_NODE && n.tagName === 'H3' && n.id) idToPage[n.id] = i; })
+  );
+
+  while (prose.firstChild) prose.removeChild(prose.firstChild);
+  pages.forEach(p => prose.appendChild(p));
+
+  function showPage(idx) {
+    idx = Math.max(0, Math.min(idx, pages.length - 1));
+    pages.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+    window.scrollTo(0, 0);
+    const h3 = groups[idx].find(n => n.nodeType === Node.ELEMENT_NODE && n.tagName === 'H3');
+    if (!h3) return;
+    history.replaceState(null, '', '#' + h3.id);
+    document.querySelectorAll('.sidebar a.leaf.is-current').forEach(el => {
+      el.classList.remove('is-current'); el.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.sidebar .cat.is-active').forEach(c => c.classList.remove('is-active'));
+    const leaf = document.querySelector('.sidebar a.leaf[href="#' + CSS.escape(h3.id) + '"]');
+    if (leaf) {
+      leaf.classList.add('is-current'); leaf.setAttribute('aria-current', 'page');
+      leaf.scrollIntoView({ block: 'nearest' });
+      const cat = leaf.closest('.cat');
+      if (cat) {
+        cat.classList.add('is-active');
+        if (cat.dataset.collapsed === 'true') cat.querySelector('[data-toggle="cat"]')?.click();
+      }
+    }
+  }
+
+  prose.addEventListener('click', e => {
+    const a = e.target.closest('a[data-page-target]');
+    if (!a) return;
+    e.preventDefault();
+    showPage(parseInt(a.dataset.pageTarget, 10));
+  });
+
+  document.querySelectorAll('.sidebar a.leaf[href]').forEach(leaf => {
+    const id = leaf.getAttribute('href').slice(1);
+    if (!(id in idToPage)) return;
+    leaf.addEventListener('click', e => { e.preventDefault(); showPage(idToPage[id]); });
+  });
+
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (id in idToPage) showPage(idToPage[id]);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const cur = pages.findIndex(p => p.classList.contains('is-active'));
+    if (e.key === 'ArrowRight') { e.preventDefault(); showPage(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showPage(cur - 1); }
+  });
+
+  const initId = location.hash.slice(1);
+  showPage(initId in idToPage ? idToPage[initId] : 0);
+}
+
+ 
+(function () {
+  const input    = document.getElementById('searchInput');
+  const dropdown = document.getElementById('searchDropdown');
+  if (!input || !dropdown) return;
+
+  let fuse        = null;
+  let initPromise = null;
+
+  function initFuse() {
+    if (initPromise) return initPromise;
+    initPromise = (async () => {
+      if (!window.Fuse) {
+        await new Promise((res, rej) => {
+          const s  = document.createElement('script');
+          s.src    = 'https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js';
+          s.onload = res;
+          s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      }
+      const resp = await fetch('\/index.json');
+      const data = await resp.json();
+      fuse = new window.Fuse(data, {
+        keys: [
+          { name: 'title',   weight: 3 },
+          { name: 'section', weight: 1 }
+        ],
+        threshold:          0.35,
+        ignoreLocation:     true,
+        minMatchCharLength: 2
+      });
+    })().catch(e => {
+      console.error('Daftar: search init failed', e);
+      initPromise = null;
+    });
+    return initPromise;
+  }
+
+  function renderResults(q) {
+    if (!q || !fuse) { closeDropdown(); return; }
+    const results = fuse.search(q, { limit: 12 });
+    if (!results.length) {
+      dropdown.innerHTML = '<div class="search-empty">No results</div>';
+      dropdown.hidden = false;
+      return;
+    }
+    dropdown.innerHTML = results.map(({ item: m }) =>
+      `<a class="search-result" href="${m.permalink}">` +
+        `<span class="sr-sec">${m.section}</span>` +
+        `<span class="sr-title">${m.title}</span>` +
+      `</a>`
+    ).join('');
+    dropdown.hidden = false;
+  }
+
+  function closeDropdown() { dropdown.hidden = true; dropdown.innerHTML = ''; }
+
+  input.addEventListener('focus', initFuse);
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { closeDropdown(); return; }
+    initFuse().then(() => renderResults(q));
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      input.focus();
+      input.select();
+      initFuse();
+    }
+    if (e.key === 'Escape' && !dropdown.hidden) {
+      closeDropdown();
+      input.value = '';
+      input.blur();
+    }
+  });
+
+  dropdown.addEventListener('click', e => {
+    const r = e.target.closest('.search-result');
+    if (!r) return;
+    closeDropdown();
+    input.value = '';
+  });
+
+  document.addEventListener('click', e => {
+    if (!input.closest('.search-wrap').contains(e.target)) closeDropdown();
+  });
+})();
+
+ 
+(function () {
+  const btn     = document.getElementById('zenBtn');
+  const exitBtn = document.getElementById('zenExit');
+  if (!btn) return;
+  function toggle() {
+    const on = document.body.classList.toggle('zen');
+    btn.setAttribute('aria-pressed', on);
+    localStorage.setItem('sn-zen', on);
+  }
+  btn.addEventListener('click', toggle);
+  if (exitBtn) exitBtn.addEventListener('click', toggle);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'z' && !e.metaKey && !e.ctrlKey && document.activeElement.tagName !== 'INPUT') toggle();
+  });
+  if (localStorage.getItem('sn-zen') === 'true') toggle();
+})();
+
+ 
+(function () {
+  const btn     = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  if (!btn || !sidebar) return;
+  btn.addEventListener('click', () => sidebar.classList.toggle('is-open'));
+  document.addEventListener('click', e => {
+    if (!sidebar.contains(e.target) && !btn.contains(e.target)) sidebar.classList.remove('is-open');
+  });
+})();
+
+ 
+window.addEventListener('load', () => {
+  buildSidebar();
+  buildPagedView();
+});
+
+</script>
+
+</body>
+</html>

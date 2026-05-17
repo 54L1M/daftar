@@ -1,0 +1,371 @@
+/* =====================================================================
+ * Theme Overrides — Study Notes
+ *
+ * Loaded AFTER the active theme stylesheet. Provides styles for content
+ * the base themes do not cover (callouts, tables, code, math) and
+ * tweaks the .prose defaults for technical reading.
+ *
+ * All colors are pulled through theme CSS variables with fallbacks, so
+ * the same overrides work for every theme (mutegold uses different var
+ * names — fallbacks reconcile them).
+ * ===================================================================== */
+
+/* ─────────────────────────────────────────────────────────────────
+   Semantic color shims — reconcile vars across themes
+───────────────────────────────────────────────────────────────── */
+:root {
+  --c-accent:        var(--bronze, var(--accent, #9a3838));
+  --c-accent-soft:   var(--bronze-soft, var(--accent-soft, rgba(154, 56, 56, 0.10)));
+  --c-accent-edge:   var(--bronze-edge, var(--accent-edge, rgba(154, 56, 56, 0.35)));
+  --c-accent-2:      var(--teal, var(--accent, #6B7A38));
+  --c-accent-2-soft: var(--teal-soft, var(--accent-soft, rgba(107, 122, 56, 0.10)));
+  --c-accent-2-edge: var(--teal-edge, var(--accent-edge, rgba(107, 122, 56, 0.40)));
+
+  --c-ink:    var(--ink, #111);
+  --c-body:   var(--body, var(--ink-mute, #444));
+  --c-mute:   var(--mute, var(--ink-dim, #777));
+  --c-dim:    var(--dim, var(--ink-faint, #999));
+
+  --c-bg:        var(--bg, #fff);
+  --c-bg-elev:   var(--bg-elev, #f6f6f6);
+  --c-bg-soft:   var(--bg-soft, #eee);
+  --c-bg-code:   var(--bg-code, #1e2636);
+
+  --c-line:      var(--line, #ddd);
+  --c-line-soft: var(--line-soft, #eee);
+
+  --c-note:   var(--note,   #4D8BB8);   /* info — calm blue */
+  --c-warn:   var(--warn,   #C28632);   /* warn — amber     */
+  --c-danger: var(--danger, var(--bronze, #B33A3A));
+
+  --c-mono: var(--mono, "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Article container — slightly wider for technical content
+───────────────────────────────────────────────────────────────── */
+:root {
+  --content-max: 800px;
+}
+.main { padding: 48px 56px 96px; }
+.article { max-width: var(--content-max); }
+
+/* Multiple articles — only the active one is visible */
+.article[hidden] { display: none !important; }
+
+/* ─────────────────────────────────────────────────────────────────
+   Disable theme auto-numbering on h2 (technical material)
+   Keep h2 visual weight; just drop the “§ 01” prefix.
+───────────────────────────────────────────────────────────────── */
+.prose h2::before { content: none !important; }
+
+/* Tighten h2/h3 margins for note density */
+.prose h2 { margin-top: 1.5em; }
+.prose h3 { margin-top: 1.4em; }
+.prose h4 {
+  font-family: var(--sans, inherit);
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--c-ink);
+  margin: 1.2em 0 0.4em;
+  letter-spacing: 0.01em;
+}
+
+/* Note paragraph density — bring down line-height for math-heavy text */
+.prose p { line-height: 1.7; }
+.prose li { line-height: 1.65; }
+
+/* Section meta — source / date line under h1 */
+.session-meta {
+  display: block;
+  font-family: var(--mono, var(--c-mono));
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--c-mute);
+  margin-top: 4px;
+}
+.session-meta code {
+  background: transparent;
+  padding: 0;
+  color: var(--c-mute);
+  border: 0;
+  font-size: inherit;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Callout boxes — note / warn / exam
+───────────────────────────────────────────────────────────────── */
+.note-box,
+.warn-box,
+.exam-box {
+  margin: 1.4em 0;
+  padding: 14px 18px 14px 20px;
+  border-radius: 4px;
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-accent-soft);
+  color: var(--c-body);
+  font-size: 0.95em;
+  line-height: 1.6;
+  position: relative;
+}
+.note-box {
+  border-left-color: var(--c-note);
+  background: color-mix(in srgb, var(--c-note) 10%, transparent);
+}
+.warn-box {
+  border-left-color: var(--c-warn);
+  background: color-mix(in srgb, var(--c-warn) 10%, transparent);
+}
+.exam-box {
+  border-left-color: var(--c-danger);
+  background: color-mix(in srgb, var(--c-danger) 12%, transparent);
+  font-weight: 500;
+}
+.note-box::before,
+.warn-box::before,
+.exam-box::before {
+  display: block;
+  font-family: var(--mono, var(--c-mono));
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 6px;
+}
+.note-box::before { content: "Note"; color: var(--c-note); }
+.warn-box::before { content: "Watch out"; color: var(--c-warn); }
+.exam-box::before { content: "Exam-flag"; color: var(--c-danger); }
+.note-box strong, .warn-box strong, .exam-box strong { color: var(--c-ink); }
+.note-box > *:last-child,
+.warn-box > *:last-child,
+.exam-box > *:last-child { margin-bottom: 0; }
+
+/* ─────────────────────────────────────────────────────────────────
+   Tables
+───────────────────────────────────────────────────────────────── */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: 0.92em;
+  font-family: var(--sans, inherit);
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+.prose th,
+.prose td {
+  padding: 9px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.prose th {
+  font-family: var(--mono, var(--c-mono));
+  font-weight: 500;
+  font-size: 0.86em;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--c-mute);
+  background: transparent;
+  border-bottom: 1px solid var(--c-line);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.prose tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--c-bg-soft); }
+
+/* ─────────────────────────────────────────────────────────────────
+   Code — inline and block
+───────────────────────────────────────────────────────────────── */
+.prose code {
+  font-family: var(--mono, var(--c-mono));
+  font-size: 0.86em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+  border: 1px solid var(--c-accent-edge);
+  white-space: nowrap;
+}
+.prose pre {
+  margin: 1.4em 0;
+  padding: 18px 22px;
+  border-radius: 6px;
+  background: var(--c-bg-code);
+  color: var(--code-ink, oklch(0.88 0.01 80));
+  font-family: var(--mono, var(--c-mono));
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+}
+.prose pre code {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Math — MathJax + math-block wrappers
+───────────────────────────────────────────────────────────────── */
+.math-block {
+  overflow-x: auto;
+  margin: 1.1em 0;
+  padding: 4px 0;
+}
+mjx-container {
+  color: var(--c-ink) !important;
+}
+mjx-container[display="true"] {
+  margin: 0.9em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Article header — title + session meta
+───────────────────────────────────────────────────────────────── */
+h1.title { text-wrap: balance; }
+.byline { font-family: var(--sans, inherit); }
+
+/* Drop cap — keep on the very first paragraph only.
+   But disable it when that first paragraph is a meta block. */
+.prose > .session-meta:first-child + p::first-letter,
+.prose > p:first-child::first-letter {
+  /* themes already define this — leave them alone */
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Theme switcher (added to topbar)
+───────────────────────────────────────────────────────────────── */
+.theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+}
+.theme-picker button {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--c-line);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.theme-picker button:hover { transform: scale(1.12); }
+.theme-picker button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--c-bg-soft), 0 0 0 3px var(--c-accent);
+}
+.theme-picker [data-theme="quarto"]   { background: #ECE6D4; }
+.theme-picker [data-theme="folio"]    { background: #ECE6D4; border-color: #9A3838; }
+.theme-picker [data-theme="mutegold"] { background: oklch(0.22 0.008 60); border-color: oklch(0.55 0.10 75); }
+.theme-picker [data-theme="deepdive"]  { background: #2B2D31; border-color: #A3805B; }
+
+.theme-label {
+  font-family: var(--mono, var(--c-mono));
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+  margin-right: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Sidebar — keep h2 (cat) chevron behavior on h3 leaves
+───────────────────────────────────────────────────────────────── */
+.sub-body { margin-top: 2px; }
+
+/* When numerous leaves accumulate, give them a touch more breathing room */
+.leaf { padding-top: 5px; padding-bottom: 5px; }
+
+/* ─────────────────────────────────────────────────────────────────
+   Zen mode — pager override (all themes)
+   Theme files hide .pager in zen with !important; we restore
+   subsection pagers using a higher-specificity selector.
+───────────────────────────────────────────────────────────────── */
+body.zen .prose .pager.subsection-pager {
+  display: grid !important;
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c-line-soft);
+  gap: 4px;
+}
+body.zen .prose .pager.subsection-pager .ttl { display: none; }
+body.zen .prose .pager.subsection-pager a {
+  border: none !important;
+  background: transparent !important;
+  padding: 5px 8px;
+  opacity: 0.38;
+  transition: opacity .15s;
+}
+body.zen .prose .pager.subsection-pager a:hover { opacity: 1; }
+body.zen .prose .pager.subsection-pager .dir { font-size: 12px; text-transform: none; letter-spacing: 0; }
+
+/* (Mutegold compat layer removed — mutegold.css now uses shared class names) */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   Strip the old source styles in case they leak through
+───────────────────────────────────────────────────────────────── */
+.session-block,
+.session-header,
+.session-body { all: unset; display: block; }
+.session-header h1 { display: none; }   /* h1 lives in <h1 class="title"> instead */
+
+/* ─────────────────────────────────────────────────────────────────
+   Sub-section pagers (inserted between h2 sections inside .prose)
+   Live INSIDE .prose so they sit in flow with the content. Slightly
+   tighter than the end-of-article pager (which themes already style).
+───────────────────────────────────────────────────────────────── */
+.prose nav.pager.subsection-pager {
+  margin: 3em 0 1.6em;
+  padding-top: 18px;
+  border-top: 1px dashed var(--c-line-soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.prose nav.pager.subsection-pager a {
+  display: block;
+  padding: 10px 14px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 6px;
+  font-family: var(--sans, inherit);
+  color: var(--c-body);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.prose nav.pager.subsection-pager a:hover {
+  border-color: var(--c-accent-edge);
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
+  border-bottom: 1px solid var(--c-accent-edge); /* override theme link underline */
+}
+.prose nav.pager.subsection-pager .dir {
+  font-family: var(--mono, var(--c-mono));
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+  margin-bottom: 2px;
+}
+.prose nav.pager.subsection-pager .ttl {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--c-ink);
+}
+.prose nav.pager.subsection-pager .next { text-align: right; }
+.prose nav.pager.subsection-pager > span { display: block; }
+
+/* Reset the editorial-theme link underline applied by .prose a inside these pagers */
+.prose nav.pager.subsection-pager a {
+  border-bottom-color: transparent;
+}
