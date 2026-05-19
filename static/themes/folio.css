@@ -51,6 +51,12 @@
     --serif:   "Spectral", "Iowan Old Style", Georgia, serif;
     --sans:    "Spectral", "Iowan Old Style", Georgia, serif;
     --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* font overrides (set by JS font picker — fallback to theme defaults) */
+    --font-body:    var(--serif);
+    --font-heading: var(--display);
+    --font-code:    var(--mono);
+    --size-base:    17px;
   }
 
   /* base */
@@ -58,8 +64,8 @@
   html, body { margin: 0; padding: 0; }
   html { background: var(--bg); color: var(--body); }
   body {
-    font-family: var(--serif);
-    font-size: 17px;
+    font-family: var(--font-body);
+    font-size: var(--size-base);
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -449,7 +455,7 @@
   /* prose */
   .prose { color: var(--body); }
   .prose > * + * { margin-top: 1.15em; }
-  .prose p { margin: 0; line-height: 1.85; font-size: 17px; }
+  .prose p { margin: 0; line-height: 1.85; font-size: var(--size-base); }
 
   /* drop cap on first paragraph */
   .prose > p:first-child::first-letter {

@@ -58,6 +58,12 @@
   --sans:    "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --display: "Newsreader", Georgia, serif;
+
+  /* font overrides (set by JS font picker) */
+  --font-body:    var(--sans);
+  --font-heading: var(--serif);
+  --font-code:    var(--mono);
+  --size-base:    15px;
 }
 
 /* ─────────────────────────────────────────────────────────────────
@@ -67,8 +73,8 @@
 html, body { margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--ink); }
 body {
-  font-family: var(--sans);
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: var(--size-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -387,7 +393,7 @@ h1.title {
 /* Prose */
 .prose { color: var(--ink); }
 .prose > * + * { margin-top: 1.1em; }
-.prose p { margin: 0; line-height: 1.72; font-size: 15px; }
+.prose p { margin: 0; line-height: 1.72; font-size: var(--size-base); }
 .prose h2 {
   font-family: var(--serif);
   font-weight: 500; font-size: 26px; line-height: 1.2;
