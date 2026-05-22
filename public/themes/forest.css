@@ -1,56 +1,53 @@
 /* =====================================================================
- * Theme: Folio
- * Cream paper editorial · Cormorant + Spectral + Plex Mono
+ * Theme: Forest
+ * Warm dark · deep olive + sage + tan · Lora + Inter
  *
- * Drop-in stylesheet for the Notes app. Pairs with the shared HTML
- * structure (see README in this folder). Swap this file's <link> to
- * change the entire look — class names and DOM structure stay the same.
+ * Drop-in stylesheet for the Notes app. Same DOM as deepdive.css —
+ * only the design tokens differ.
  * ===================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap");
 
 /* ─────────────────────────────────────────────────────────────────
-     Tokens — Folio (paper / oxblood / olive)
+     Tokens — Forest
   ───────────────────────────────────────────────────────────────── */
   :root {
-    /* surfaces */
-    --bg:        #ECE6D4;   /* softened cream */
-    --bg-elev:   #E3DBC7;   /* parchment chrome */
-    --bg-soft:   #D6CBB1;   /* hover */
-    --bg-cat:    #D2C29F;   /* active category sandstone */
-    --bg-code:   #1D1610;   /* code blocks — dark brown, warm not blue */
-    --code-ink:  #EDE3CC;   /* code text — warm parchment */
+    --bg:        #1A1E18;
+    --bg-elev:   #232A20;
+    --bg-soft:   #2E3629;
+    --bg-cat:    #2B3224;
+    --bg-code:   #12150F;
+    --code-ink:  #DDD7C5;
 
-    /* ink — lower contrast for long reads */
-    --ink:       #2E261A;   /* headings — soft warm dark */
-    --body:      #4D4234;   /* body — muted brown */
-    --mute:      #847859;
-    --dim:       #A39676;
-    --faint:     #BFB495;
+    --ink:       #ECE7D7;
+    --body:      #C8C4B3;
+    --mute:      #8A8775;
+    --dim:       #5F5C50;
+    --faint:     #3F3E37;
 
-    /* lines */
-    --line:      #C1B594;
-    --line-soft: #D1C4A2;
+    --line:      #353A2D;
+    --line-soft: #2D3127;
 
-    /* accents — var names kept; hues swapped */
-    --bronze:        #9A3838;   /* oxblood, slightly muted */
-    --bronze-soft:   rgba(154, 56, 56, 0.10);
-    --bronze-edge:   rgba(154, 56, 56, 0.35);
-    --teal:          #6B7A38;   /* olive */
-    --teal-soft:     rgba(107, 122, 56, 0.10);
-    --teal-edge:     rgba(107, 122, 56, 0.40);
+    --bronze:        #BDA984;
+    --bronze-soft:   rgba(189, 169, 132, 0.14);
+    --bronze-edge:   rgba(189, 169, 132, 0.35);
+    --teal:          #8FA876;
+    --teal-soft:     rgba(143, 168, 118, 0.14);
+    --teal-edge:     rgba(143, 168, 118, 0.40);
 
-    /* layout */
-    --topbar-h:  72px;
-    --sidebar:   270px;
+    --topbar-h:  64px;
+    --sidebar:   260px;
     --meta:      220px;
-    --content-max: 680px;
+    --content-max: 720px;
 
-    /* type */
-    --display: "Cormorant Garamond", "Cormorant", Georgia, serif;
-    --serif:   "Spectral", "Iowan Old Style", Georgia, serif;
-    --sans:    "Spectral", "Iowan Old Style", Georgia, serif;
-    --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --serif: "Lora", "Iowan Old Style", Georgia, serif;
+    --sans:  "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:  ui-monospace, "Cascadia Code", "Fira Code", "Courier New", monospace;
+
+    --font-body:    var(--sans);
+    --font-heading: var(--serif);
+    --font-code:    var(--mono);
+    --size-base:    15px;
   }
 
   /* base */
@@ -58,9 +55,9 @@
   html, body { margin: 0; padding: 0; }
   html { background: var(--bg); color: var(--body); }
   body {
-    font-family: var(--serif);
-    font-size: 17px;
-    line-height: 1.8;
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -96,23 +93,11 @@
   }
   .brand-mark svg { width: 100%; height: 100%; display: block; }
   .brand-name {
-    font-family: var(--display);
-    font-size: 26px;
+    font-family: var(--serif);
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: var(--ink);
-  }
-  .brand-issue {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--mute);
-    padding-left: 12px;
-    margin-left: 12px;
-    border-left: 1px solid var(--line);
-    line-height: 1.2;
   }
 
   .topnav {
@@ -122,24 +107,20 @@
     margin: 0 auto;
   }
   .topnav a {
-    padding: 8px 16px;
-    font-family: var(--mono);
-    font-size: 11px;
+    padding: 8px 18px;
+    font-size: 14px;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--mute);
-    border-radius: 0;
+    color: var(--body);
+    border-radius: 999px;
     cursor: pointer;
     transition: color .15s, background .15s, border-color .15s;
-    border: 0;
-    border-bottom: 1px solid transparent;
+    border: 1px solid transparent;
   }
-  .topnav a:hover { color: var(--ink); }
+  .topnav a:hover { color: var(--bronze); }
   .topnav a.is-active {
-    color: var(--bronze);
-    background: transparent;
-    border-bottom-color: var(--bronze);
+    color: var(--ink);
+    background: var(--bronze-soft);
+    border-color: var(--bronze-edge);
   }
 
   /* top search */
@@ -285,10 +266,9 @@
   .sidebar::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 4px; }
 
   .side-label {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     color: var(--mute);
     text-transform: uppercase;
     padding: 0 10px 14px;
@@ -419,23 +399,14 @@
   }
 
   h1.title {
-    font-family: var(--display);
+    font-family: var(--serif);
     font-weight: 500;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.08;
+    font-size: clamp(29px, 3.7vw, 42px);
+    line-height: 1.14;
     letter-spacing: -0.01em;
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     color: var(--ink);
     text-wrap: pretty;
-  }
-  .section-mark {
-    display: block;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--bronze);
-    margin-bottom: 18px;
   }
   .byline {
     font-size: 13.5px;
@@ -448,55 +419,21 @@
 
   /* prose */
   .prose { color: var(--body); }
-  .prose > * + * { margin-top: 1.15em; }
-  .prose p { margin: 0; line-height: 1.85; font-size: 17px; }
-
-  /* drop cap on first paragraph */
-  .prose > p:first-child::first-letter {
-    font-family: var(--display);
-    font-weight: 500;
-    float: left;
-    font-size: 64px;
-    line-height: 0.85;
-    padding: 6px 10px 0 0;
-    color: var(--bronze);
-  }
-
-  /* numbered sections */
-  .prose { counter-reset: sec; }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose p { margin: 0; line-height: 1.8; font-size: var(--size-base); }
   .prose h2 {
-    counter-increment: sec;
-    font-family: var(--display);
+    font-family: var(--serif);
     font-weight: 500;
-    font-size: 34px;
-    line-height: 1.18;
+    font-size: 26px;
+    line-height: 1.25;
     margin: 2em 0 0.5em;
     color: var(--ink);
     letter-spacing: -0.005em;
     scroll-margin-top: 96px;
-    position: relative;
-  }
-  .prose h2::before {
-    content: "§ " counter(sec, decimal-leading-zero);
-    display: block;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.20em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 8px;
   }
   .prose h3 {
-    font-family: var(--display);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 22px;
-    margin: 1.8em 0 0.4em;
-    color: var(--ink);
-    letter-spacing: 0;
-    scroll-margin-top: 96px;
-  }
+    font-family: var(--sans);
+    font-weight: 600;
     font-size: 16px;
     margin: 1.8em 0 0.4em;
     color: var(--ink);
@@ -520,21 +457,15 @@
   .prose li + li { margin-top: 0.35em; }
 
   .prose blockquote {
-    margin: 1.8em -8px;
-    padding: 22px 28px;
-    border-top: 3px double var(--line);
-    border-bottom: 3px double var(--line);
-    border-left: 0;
-    font-family: var(--display);
+    margin: 1.6em 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--bronze);
+    font-family: var(--serif);
     font-style: italic;
-    font-weight: 400;
-    font-size: 24px;
-    text-align: center;
+    font-size: 18px;
     color: var(--ink);
-    line-height: 1.4;
+    line-height: 1.6;
   }
-  .prose blockquote::before { content: "“"; color: var(--bronze); font-size: 38px; line-height: 0; vertical-align: -12px; margin-right: 4px; }
-  .prose blockquote::after  { content: "”"; color: var(--bronze); font-size: 38px; line-height: 0; vertical-align: -12px; margin-left: 4px; }
 
   .pager {
     margin-top: 64px;
@@ -568,15 +499,12 @@
     padding-top: 4px;
   }
   .meta-label {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 11.5px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     color: var(--mute);
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 12px;
   }
   .meta-list {
     list-style: none;
